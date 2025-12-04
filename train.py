@@ -1,7 +1,7 @@
-from ViT_Model.train_one_epoch import train_one_epoch
-from ViT_Model.dataset_loader import train_loader,val_loader
-from ViT_Model.ViT import ViT
-from ViT_Model.validation_loop import validation
+from ViT_From_Scratch.train_one_epoch import train_one_epoch
+from ViT_From_Scratch.dataset_loader import train_loader,val_loader
+from ViT_From_Scratch.ViT import ViT
+from ViT_From_Scratch.validation_loop import validation
 import torch
 import torch.nn as nn 
 
@@ -16,10 +16,11 @@ cfg = {
 }
 
 model = ViT(cfg)
-state = torch.load("vit_pretrained.pth", map_location="cpu")
+state = torch.load("ViT_From_Scratch/checkpoints/vit_best.pth", map_location="cpu")
 model.load_state_dict(state, strict=False)
+print(next(model.parameters()).dtype)
 
-def train(lr, num_epochs, device = "cpu", checkpoint_path = "checkpoints/vit_best.pth"):
+def train(lr, num_epochs, device = "cuda", checkpoint_path = "ViT_From_Scratch/checkpoints/vit_best.pth"):
     train_set = train_loader
     val_set = val_loader
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
@@ -39,7 +40,7 @@ def train(lr, num_epochs, device = "cpu", checkpoint_path = "checkpoints/vit_bes
     print("Training Complete")
     return model
 
-print(train(lr = 1e-4, num_epochs = 1))
+print(train(lr = 1e-4, num_epochs = 30))
 
 
 

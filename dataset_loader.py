@@ -20,9 +20,9 @@ val_tfms = transforms.Compose([
 
 ])
 
-train_ds = ImageFolder("ViT_Model/aircraft-dataset/train", transform = train_tfms)
-val_ds = ImageFolder("ViT_Model/aircraft-dataset/val", transform = val_tfms)
+train_ds = ImageFolder("ViT_From_Scratch/aircraft-dataset/train", transform = train_tfms)
+val_ds = ImageFolder("ViT_From_Scratch/aircraft-dataset/val", transform = val_tfms)
 
-train_loader = DataLoader(train_ds, batch_size = 1, shuffle = True)
-val_loader = DataLoader(val_ds, batch_size = 1, shuffle = False)
+train_loader = DataLoader(train_ds, batch_size = 128, shuffle = True)
+val_loader = DataLoader(val_ds, batch_size = 128, shuffle = False)
 
